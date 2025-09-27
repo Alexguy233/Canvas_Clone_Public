@@ -1,0 +1,61 @@
+{% include "header.html" with title=currAssignment.title|add:" - CS 3550" %}
+
+<main>
+    <mainFlex>
+    <h1 class="pageTitle">{{currAssignment.title}}</h1>
+<p class="subTitle">Due {{currAssignment.deadline|date:"M d"}}, total of {{currAssignment.points}} point{{currAssignment.points|pluralize}}</p>
+
+{% if is_student or is_anonymous %}
+<section class = "actionCard"> 
+    <p>
+        {% if submissionStatus == "graded" %}
+            <p>Your submission, 
+                <a href="{{studentSubmission.file.url}}">{{studentSubmission.file.name}}</a>
+                , recieved {{studentSubmission.score}}/{{currAssignment.points}} 
+                points ({{studentScore|floatformat:2}}%) 
+            </p> 
+        {% elif submissionStatus == "beingGraded" %}
+            <p>Your submission, 
+            <a href="{{studentSubmission.file.url}}">{{studentSubmission.file.name}}</a>
+            , is being graded </p> 
+        {% elif submissionStatus == "notDue" %}
+            <p>Your current submission is <a href="{{studentSubmission.file.url}}">{{studentSubmission.file.name}}</a></p> 
+        {% elif submissionStatus == "notSubmitted" %}
+            <p>No current submission</p> 
+        {% elif submissionStatus == "pastDue" %}
+            <p>You did not submit this assignment and received 0 points</p> 
+        {%endif%}
+    </p>
+    {% if not isPastDue %}
+
+    {%if error%}
+    <output>{{errorMessage}}</output>
+    {%endif%}
+
+    <form action="/{{currAssignment.id}}/" class="asynch-form" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="inputFile"></label>
+        <input type="file" id="s{{currAssignment.id}}" name="inputFile" accept="application/pdf">
+        <label for="submit"></label>
+        <button type="submit">Submit Assignment</button>
+    </form>
+    {% endif %}
+
+    
+</section>
+{% else %}
+<section class = "actionCard"> 
+    <p class="actionCardAssignL1">Currently {{totalSubmissions}}/{{totalStudents}} submission{{totalSubmissions|pluralize}}</p>
+    
+    <div class = "actionCardLink">
+        {{yourSubmissions}} submission{{yourSubmissions|pluralize}} assigned to you
+        <a href="/{{currAssignment.id}}/submissions" class="actionCardLink">Grade</a>
+    </div>
+</section>
+{% endif %}
+
+<h3>
+    <strong>Description</strong>
+</h3>
+{{currAssignment.description|safe}}
+</main>

@@ -1,0 +1,234 @@
+* { 
+    line-height: 1.25rem;
+}
+
+p{
+    margin:0
+}
+
+code {
+    font-family: 'IBM Plex Mono', ui-serif;
+}
+
+table {
+    width: 100%;
+}
+
+table, table th, table td{
+    line-height: 1.5rem;
+}
+
+.tableNum{
+    text-align: right;
+}
+
+header{
+    background-color: #ddd;
+    box-shadow: 0 0 5px grey;
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+    padding-left: 1rem;
+    padding-right: 1rem
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+    font-size: 1.25rem;
+
+}
+
+Profile{
+    margin-left: auto;
+}
+
+main{
+    
+    align-items: cente;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+mainFlex{
+    display: flex;
+    flex-direction: column;
+    max-width: 52rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+navFlex{
+    display: flex;
+    flex-direction: column;
+    max-width: 52rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+nav a{
+    color: #444;
+    text-decoration: none;
+}
+
+nav a:hover{
+    text-decoration: underline;
+}
+
+title {
+    font-size: 1.5rem;
+}
+
+h3{
+    font-size: 1rem;
+}
+
+login {
+    font-size: 1.5rem;
+}
+
+
+.loginForm {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    font-size: 1.25rem;
+    gap:1rem;
+}
+
+.userLogin input, .userLogin label{
+    width: 50%;
+}
+
+.userButton{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} 
+
+.userButton input{
+    width: 50%;
+    font-size: 1.25rem;
+}
+
+.userLogin{
+    display: flex;
+    justify-content: space-between;
+}
+
+.submissionsHead{
+    text-align: left;
+}
+
+html, body{
+    font-family: "IBM Plex Sans", Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.exampleImage{
+    margin-top: 1rem;
+}
+    
+
+CS3550{
+    color: black;
+    font-weight: bold;
+}
+
+Assignments, profile{
+    color: #444;
+}
+
+.actionCard{
+    background-color: #b1c3de;
+    border: 2px solid #204a87;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.actionCardLink{
+    display: flex;
+    justify-content: space-between;
+}
+
+.pageTitle{
+    margin-top: 3rem;
+    margin-bottom: 0;
+    padding-bottom: .5%;
+    border-bottom:.1em solid #ddd;
+}
+
+.subTitle{
+    padding: 0;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.allAssignTable{
+    margin-top: 1rem;
+}
+
+.actionCardAssignL1{
+    margin-bottom: 1rem;
+}
+
+.offsetProfile{
+    margin-top: 1.5rem;
+}
+
+.logOutLink{
+    background:none;
+    border:none;
+    text-decoration: underline;
+    font-size: 1rem;
+    color: blue;
+
+}
+
+.submissionsTable{
+    margin-top: 1rem;
+    width: 75%;
+    margin-bottom: 1rem;
+}
+
+.submissionsTable input{
+    width: 100%;
+}
+
+tfoot{
+    font-weight: bold;
+}
+
+
+/* 
+    Error handling tags and classes for
+    Submissions. These changes where implimented
+    with assignment 4. The following will cause
+    an error, but not stop the program. Succesful
+    grades will always be saved, even if one 
+    submission is an error if the html tags
+    on the input are removed. This code is mostly
+    useless however, as we protect our inputs with
+    html tags. 
+
+    The grade is negative
+    The grade is greater than the submission id's assignments max points
+    No submission to the current assignment matches this submissions id
+    The grade isn't a number
+    Any generic exception
+*/
+input:invalid{
+    border: 2px solid red 
+}
+output{
+    font-weight: bold;
+    color: red;
+}
+
+.errorBlock{
+    padding-left: 1rem;
+}
+
+th.sort-column { cursor: pointer; }
+th.sort-asc::after { content: " \25b2"; }
+th.sort-desc::after { content: " \25bc"; }

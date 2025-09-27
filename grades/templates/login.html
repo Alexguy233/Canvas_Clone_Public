@@ -1,0 +1,29 @@
+{% include "header.html" with title="Log In - CS 3550" %}
+
+<main>
+<mainFlex>    
+        <h1 class="pageTitle">Log in</h1>
+    
+    <login>
+    <form action="/profile/login/" method="post">
+        {% csrf_token %}
+        <div class="userLogin">
+            <label for="Username">Username:</label>
+            <input type="text" id="Username" name="Username" autofocus>
+        </div>
+        
+        <div class="userLogin">
+            <label for="Password">Password:</label>
+            <input type="text" id="Password" name="Password">
+        </div>
+
+        <div class="userButton">
+            <input type="hidden" name="next" value="{{nextURL}}">
+            <button type="submit">LogIn</button>
+        </div>
+    </form>
+    </login>
+</mainFlex>
+</main>
+
+

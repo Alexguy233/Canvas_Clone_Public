@@ -1,0 +1,73 @@
+{% include "header.html" with title="YourProfile" %}
+
+
+<main>
+<mainFlex>     
+    <h1 class="pageTitle">Your grades</h1>
+
+    <div class="actionCard offsetProfile" method="post">
+          <form action="/profile/logout/">
+                {% csrf_token %}
+               <div class="actionCardLink">
+               <label>Currently logged in as {{ name }}.</label>
+               <input type="submit" id="LogOut" value="Log Out" class="logOutLink">
+               </div>
+          </form>
+          
+     </div>
+    <table id="tableProfile", class = "sortable hypotable">
+        <thead>
+            <tr>
+                <th class="submissionsHead">Assignment</th>
+                {%if userType == "ta"%}
+                <th class="tableNum">Graded</th>
+                {%elif userType == "student"%}
+                <th class="tableNum sort-column">Score</th>
+                {%endif%}
+            </tr>
+        </thead>
+        <tbody>
+          {% for assignment in assignments %}
+           <tr>
+                <td><a href="/{{assignment.id}}/">{{assignment.title}}</a></td>
+                {%if userType == "ta" %}
+                <td class="tableNum" data-value="{{assignment.submissionsGraded}}/{{assignment.submissionsAssigned}}">{{assignment.submissionsGraded}}/{{assignment.submissionsAssigned}}</td>
+                {%elif userType == "student" %}
+                    {%if assignment.isSubmitted and assignment.isGraded%}
+                        <td class="tableNum" data-value="{{assignment.studentScore}}%" data-weight="{{assignment.weight}}">{{assignment.studentScore}}%</td>
+                    {%elif assignment.isSubmitted and not assignment.isGraded%}
+                        <td class="tableNum" data-value="150%" data-weight="{{assignment.weight}}">Ungraded</td>
+                    {%elif not assignment.isSubmitted and not assignment.isPastDue%}
+                        <td class="tableNum" data-value="200%" data-weight="{{assignment.weight}}">Not Due</td>
+                    {%else%}
+                        <td class="tableNum" data-value="0%" data-weight="{{assignment.weight}}">Missing</td>
+                    {%endif%}
+                {%endif%}
+           </tr> 
+           {% endfor%}
+        </tbody>
+        {% if userType == "student" %}
+        <tfoot>
+            <tr>
+                 <td class ="boldText">Final Grade</td>
+                 <td class="tableNum boldText">{{totalScore|floatformat:2}}%</td>
+            </tr>
+           
+        </tfoot>
+        {% endif %}
+    </table>
+</mainFlex>
+</main>
+
+<!-- <script>
+    function sortTable(){
+        //let sortButton = document.querySelector("tableHeaderProfile");
+        //sortButton.addEventListener('click', 
+        make_table_sortable(document.getClassElementById("tableProfile"));
+    }
+        //Link the method from main.js
+//to an event clicker
+//use parse
+//sort takes in a comparator,
+//sort by grades, 
+</script> -->

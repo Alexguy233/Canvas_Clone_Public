@@ -1,0 +1,25 @@
+{% include "header.html" with title="Assignment Index" %}
+
+<main>
+    <mainFlex>
+    <h1 class="pageTitle">All assignments</h1>
+    <table class="allAssignTable sortable">
+        <thead class="submissionsHead">
+            <tr>
+                <th>Assignments</th>
+                <th class="sort-column">Due date</th>
+                <th class="tableNum sort-column">Weight</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for assignment in assignments %}
+            <tr>
+                <td><a href="/{{assignment.id}}/">{{assignment.title}}</a></td>
+                <td data-value='{{assignment.deadline|date:"U"}}'>{{assignment.deadline|date:"M d"}}</td>
+                <td class="tableNum" data-value='{{assignment.weight}}'>{{assignment.weight}}</td>
+            </tr>
+            {% endfor%}
+        </tbody>
+    </table>
+</mainFlex>
+</main>
